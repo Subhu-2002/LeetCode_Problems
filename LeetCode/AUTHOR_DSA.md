@@ -109,7 +109,7 @@ Track your progress on the Curated 100hrs DSA core interview preparation list.
 - [ ] Search in Rotated Sorted Array
 - [ ] Find First and Last Position of Element in Sorted Array
 - [ ] Find Peak Element
-- [x] [Maximum Gap](./Java/Medium/164. Maximum Gap/)
+- [x] [Maximum Gap](./Java/Medium/Maximum Gap/)
 
 ### 📂 MODULE  3.7: SUBARRAY & PREFIX INTUITION
 - [ ] Maximum Subarray
