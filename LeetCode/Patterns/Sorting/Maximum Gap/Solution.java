@@ -2,42 +2,47 @@ class Solution {
     public int maximumGap(int[] nums) {
         int diff = 0;
         int sortedArr[] = new int[nums.length];
-        mergeSort(nums, 0, nums.length-1, sortedArr);
+        mergeSort(nums, 0, nums.length - 1);
 
-        System.out.print(Arrays.toString(sortedArr));
+        System.out.print(Arrays.toString(nums));
 
-        for(int i=1; i<nums.length; i++) {
-            diff = Math.max(diff, sortedArr[i] - sortedArr[i-1]);
+        for (int i = 1; i < nums.length; i++) {
+            diff = Math.max(diff, nums[i] - nums[i - 1]);
         }
 
         return diff;
     }
 
-    void mergeSort(int []arr, int left, int right, int[] sortedArr) {
-        if(left < right) {
-            int mid = left + (right - left) / 2;
-            mergeSort(arr, left, mid, sortedArr);
-            mergeSort(arr, mid+1, right, sortedArr);
-            merge(arr, left, mid, right, sortedArr);
+    void mergeSort(int[] arr, int left, int right) {
+        if (left < right) {
+            int mid = (left + right) / 2;
+            mergeSort(arr, left, mid);
+            mergeSort(arr, mid + 1, right);
+            merge(arr, left, mid, right);
         }
     }
 
-    void merge(int[] arr, int left, int mid, int right, int[] sortedArr) {
-        int temp = mid + 1;
-        int ind = 0;
+    void merge(int[] arr, int low, int mid, int high) {
+        List<Integer> sortedArr = new ArrayList<>();
+        int left = low;
+        int right = mid+1;
 
-        while(left <= mid && temp <= right) {
-            if(arr[left] < arr[right]) {
-                sortedArr[ind++] = arr[left++];
-            }else{
-                sortedArr[ind++] = arr[temp++];
-            }
+        while(left <= mid && right <= high) {
+            if(arr[left] < arr[right])
+                sortedArr.add(arr[left++]);
+            else
+                sortedArr.add(arr[right++]);
         }
 
         while(left <= mid)
-            sortedArr[ind++] = arr[left++];
+            sortedArr.add(arr[left++]);
 
-        while(temp <= right)
-            sortedArr[ind++] = arr[temp++];
+        while(right <= high)
+            sortedArr.add(arr[right++]);
+
+        for(int num : sortedArr) {
+            arr[low++] = num;
+        }
     }
+
 }
