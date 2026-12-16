@@ -1,6 +1,6 @@
 # 📝 Maximum Gap (LeetCode)
 
-🔗 [Problem Link](https://leetcode.com/problems/maximum-gap)
+🔗 [Problem Link](https://leetcode.com/problems/maximum-gap/?envType=problem-list-v2&envId=bucket-sort)
 
 ![Difficulty](https://img.shields.io/badge/Difficulty-Medium-orange) ![Language](https://img.shields.io/badge/Language-Java-blue)
 
