@@ -1,28 +1,43 @@
 class Solution {
     public int maximumGap(int[] nums) {
-        int max = 0;
         int diff = 0;
-        for(int num : nums) 
-            max = Math.max(max, num);
+        int sortedArr[] = new int[nums.length];
+        mergeSort(nums, 0, nums.length-1, sortedArr);
 
-        List<Integer>[] bucket = new List[max + 1];
-        for(int num : nums) {
-            if(bucket[num] == null)
-                bucket[num] = new ArrayList<>();
-            bucket[num].add(num);
-        }
+        System.out.print(Arrays.toString(sortedArr));
 
-        int ind = -1;
-        for(int i=0; i<=max; i++) {
-            if(bucket[i] != null) {
-                for(int val : bucket[i]) 
-                    nums[++ind] = val;
-
-                if(ind != 0)
-                    diff = Math.max(diff, nums[ind] - nums[ind-1]);
-            }
+        for(int i=1; i<nums.length; i++) {
+            diff = Math.max(diff, sortedArr[i] - sortedArr[i-1]);
         }
 
         return diff;
+    }
+
+    void mergeSort(int []arr, int left, int right, int[] sortedArr) {
+        if(left < right) {
+            int mid = left + (right - left) / 2;
+            mergeSort(arr, left, mid, sortedArr);
+            mergeSort(arr, mid+1, right, sortedArr);
+            merge(arr, left, mid, right, sortedArr);
+        }
+    }
+
+    void merge(int[] arr, int left, int mid, int right, int[] sortedArr) {
+        int temp = mid + 1;
+        int ind = 0;
+
+        while(left <= mid && temp <= right) {
+            if(arr[left] < arr[right]) {
+                sortedArr[ind++] = arr[left++];
+            }else{
+                sortedArr[ind++] = arr[temp++];
+            }
+        }
+
+        while(left <= mid)
+            sortedArr[ind++] = arr[left++];
+
+        while(temp <= right)
+            sortedArr[ind++] = arr[temp++];
     }
 }
