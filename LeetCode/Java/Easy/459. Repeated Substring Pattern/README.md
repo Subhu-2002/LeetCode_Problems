@@ -8,8 +8,8 @@
 String, String Matching, Z Algorithm, Knuth–Morris–Pratt Algorithm
 
 ### 🚀 Performance
-- **Runtime:** 105 ms
-- **Memory:** 46.8 MB
+- **Runtime:** 76 ms
+- **Memory:** 46.1 MB
 
 ---
 
